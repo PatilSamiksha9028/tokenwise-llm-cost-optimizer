@@ -5,4 +5,5 @@ describe("workload schema validation",()=>{
  it("accepts valid extracted workload",()=>expect(intakeSchema.safeParse({workloads:[valid]}).success).toBe(true));
  it("rejects missing workload fields",()=>expect(intakeSchema.safeParse({workloads:[{id:"1"}]}).success).toBe(false));
  it("rejects percentages above 100",()=>expect(intakeSchema.safeParse({workloads:[{...valid,repeatedPrefixPct:101}]}).success).toBe(false));
+ it("rejects model IDs outside the provider catalog",()=>expect(intakeSchema.safeParse({workloads:[{...valid,modelId:"made-up-model"}]}).success).toBe(false));
 });

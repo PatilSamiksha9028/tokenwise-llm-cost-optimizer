@@ -16,11 +16,11 @@ Tiers are workload-specific heuristics, not universal rankings. This initial dat
 | Mistral Large 4 | Frontier | Complex generalist tasks | Provider family positioning; judgment |
 | Mistral Small 4 | Balanced | Chat, summarization | Provider pricing/family documentation; judgment |
 | Ministral 3 3B | Budget | Simple extraction/classification | Small model size; evaluate errors carefully |
-| DeepSeek V4 Pro | Frontier | Reasoning and agentic tasks | Provider product positioning; judgment |
-| DeepSeek V4 Flash | Balanced | Chat, extraction, RAG | Provider product positioning; judgment |
-| Groq-hosted GPT-OSS 120B | Frontier | Complex reasoning | Hosted open-weight model; benchmark by task |
-| Groq-hosted GPT-OSS 20B | Balanced | General tasks | Model family positioning; judgment |
-| Groq-hosted Llama 3.1 8B | Budget | Simple classification | Model size heuristic; price is not verified in current sample |
+| DeepSeek V4 Pro | Frontier | Reasoning and agentic tasks | Provider product positioning; judgment; current official API catalog has only two distinct models |
+| DeepSeek V4.1 Flash | Balanced | Chat, extraction, RAG | Provider pricing and model documentation; judgment |
+| Groq-hosted GPT-OSS 120B | Frontier | Complex reasoning | Hosted open-weight model; published benchmark references on provider model page |
+| Groq-hosted Qwen 3.8 27B (preview) | Balanced | Reasoning, code, multimodal tasks | Provider model page and benchmarks; preview status means availability may change |
+| Groq-hosted GPT-OSS 20B | Budget | General tasks, classification | Smaller priced open-weight option; benchmark by task |
 
 ## Sources
 - OpenAI: https://developers.openai.com/api/docs/models
@@ -28,10 +28,10 @@ Tiers are workload-specific heuristics, not universal rankings. This initial dat
 - Google model card: https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-3-5-Flash-Lite-Model-Card.pdf
 - Mistral: https://docs.mistral.ai/models/
 - DeepSeek: https://www.deepseek.com/
-- Groq model list: https://console.groq.com/docs/models
+- Groq model pages: https://console.groq.com/docs/model/openai/gpt-oss-120b, https://console.groq.com/docs/model/openai/gpt-oss-20b, https://console.groq.com/docs/model/qwen/qwen3.8-27b
 
 ## Requirement gaps
-The checked DeepSeek official rate card exposes two distinct current model families, not three. The third catalog row is explicitly a tiering proxy, not a separate model, and therefore does not meet the assignment requirement for three distinct models per provider. Groq Llama 3.1 8B has no public numeric production price on the checked page, so it cannot produce a defensible estimate. Resolve these gaps before submission.
+The checked DeepSeek API rate card exposes two distinct current model families, not three. This requirement remains unmet for DeepSeek. Groq Llama 3.1 8B was deprecated for free/developer usage; Qwen 3.8 27B is included as a priced preview model and is clearly labelled as such.
 
 ## Judgment notes
 Quality tiers are only candidate filters for the MVP. Real placement should be task-specific and supported by benchmark results on a fixed evaluation set (accuracy, exact match, rubric score, latency and error rate). Do not tell a user that a cheaper model "meets quality" without evaluating their workload.

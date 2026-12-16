@@ -1,6 +1,7 @@
+import { MODELS } from "./models";
 import { z } from "zod";
 export const workloadSchema = z.object({
-  id: z.string().min(1), modelId: z.string().min(1),
+  id: z.string().min(1), modelId: z.string().refine((id: string)=>MODELS.some((model)=>model.id===id), "Unknown model ID"),
   requests: z.number().int().positive().max(100_000_000),
   inputTokens: z.number().int().nonnegative().max(2_000_000),
   outputTokens: z.number().int().nonnegative().max(2_000_000),

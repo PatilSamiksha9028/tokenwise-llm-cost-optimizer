@@ -2,7 +2,7 @@
 
 TokenWise is a free cost-estimation tool for engineers and founders who want to understand LLM API spend. It accepts multiple workloads, supports manual and optional plain-English intake, and produces a deterministic estimate with model and pricing-lever comparisons.
 
-> Assignment note: This repository is a starter implementation. Database-backed share URLs, transactional email, production rate limiting, and verified benchmark-quality mappings still need configuration/implementation before claiming the six MVP features are complete.
+> Assignment note: This is an in-progress MVP. Supabase-backed report save/read code is included in this patch but still needs credentials and end-to-end verification. Transactional email, dynamic social preview images, production rate limiting, a hard $5/day AI spend cap, and verified task-specific benchmark mappings remain outstanding.
 
 ## Screenshots and demo
 - Screenshot 1: add `docs/screenshots/home.png` after capturing the running application.
@@ -34,4 +34,11 @@ Import the public Git repository into Vercel, configure environment variables, a
 
 ## Current status
 - Implemented: responsive workload form, multiple lines, local draft persistence, optional AI intake endpoint, deterministic estimates, comparison table, savings chart, schema and cost-engine tests, CI workflow.
-- Not yet production complete: robust shared report retrieval, OG image generation, Resend email, persistent abuse controls, comprehensive provider-specific pricing rules, Lighthouse verification, screenshots/video, public GitHub and deployment.
+- Not yet production complete: email capture and Resend delivery, dynamic Open Graph/Twitter cards, persistent abuse controls and a hard $5/day LLM spend cap, complete task-specific benchmark mappings, Lighthouse verification, screenshots/video, and live deployment. Supabase report save/read code is present in the current patch but must be configured and tested.
+
+
+## Saving and sharing reports
+
+The calculator can export report JSON locally. To enable **Save & create share link**, configure `NEXT_PUBLIC_SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, and `NEXT_PUBLIC_APP_URL` on the server, then run `supabase/schema.sql` in the Supabase SQL editor. Keep the service-role key server-only; never prefix it with `NEXT_PUBLIC_`. Shared reports are public to anyone with the generated link. Do not include private prompts or personal data in a report because the public URL is not access-controlled.
+
+Models with a zero/unknown price are not eligible for cost estimates. Add a verified provider rate before enabling such a model for calculations.

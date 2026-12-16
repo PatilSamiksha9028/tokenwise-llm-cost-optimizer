@@ -4,6 +4,7 @@ This supplemental log mirrors the six-day work diary requested by the submission
 
 | Date | Commit / evidence | Work completed | Verification | Blockers |
 |---|---|---|---|---|
+| 2026-12-16 (patch prepared; local application pending) | Pending local commit | Corrected cost-engine candidate handling for unpriced models; added saved-report retrieval/UI | Not yet run after patch; see BUILD_LOG.md | Apply patch and run tests/build; configure Supabase |
 | TODO Day 1 | TODO | TODO | TODO | TODO |
 | TODO Day 2 | TODO | TODO | TODO | TODO |
 | TODO Day 3 | TODO | TODO | TODO | TODO |

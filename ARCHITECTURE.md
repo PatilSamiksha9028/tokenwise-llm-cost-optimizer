@@ -10,9 +10,8 @@ flowchart TD
   Z --> UI
   UI --> CE[Deterministic cost engine]
   CE --> R[Results and chart]
-  R --> DB[Supabase - planned save]
-  DB --> E[Resend - planned email]
-  R --> S[Public report URL - planned]
+  R --> DB[Supabase - optional save/read]
+  DB --> S[Public read-only report URL]
 ```
 
 ## Data flow
@@ -21,7 +20,7 @@ flowchart TD
 3. Output is parsed and validated with Zod; errors return a manual-entry fallback message.
 4. User reviews and edits fields; the browser persists draft form state in local storage.
 5. The deterministic cost engine calculates list-price baseline, model downgrade, caching, batch, routing and committed-capacity estimates.
-6. Results are rendered locally. Database save/share is a gated integration, not yet enabled end-to-end.
+6. Results are rendered locally. If Supabase server credentials and the SQL schema are configured, the user can save a report and open a public read-only report URL. Email delivery and dynamic social preview images are not implemented yet.
 
 ## Stack
 Next.js App Router, React, TypeScript, Tailwind CSS, Zod, Vitest, Recharts and optional Supabase/Resend. This provides typed server routes, accessible component primitives and one deployment target.
