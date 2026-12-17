@@ -671,7 +671,7 @@ export default function Home() {
         TokenWise is an independent demo concept for the
         Meterline assignment. Not affiliated with the
         providers listed. Prices are snapshots and must
-        be rechecked before commercial use.
+        be rechecked before commercial use.okk end
       </footer>
     </main>
   );
